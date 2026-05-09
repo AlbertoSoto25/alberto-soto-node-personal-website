@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.build/
+function.zip
+.env
+.env.*
+*.log

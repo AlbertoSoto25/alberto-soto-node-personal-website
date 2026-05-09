@@ -1,0 +1,23 @@
+{
+  "name": "alberto-soto-node-personal-website",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.798.0",
+    "@aws-sdk/client-dynamodb": "^3.798.0",
+    "@aws-sdk/lib-dynamodb": "^3.798.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.26.0",
+    "eslint": "^9.26.0"
+  },
+  "scripts": {
+    "lint": "eslint src/",
+    "clean": "rm -rf .build function.zip",
+    "package": "npm run clean && mkdir .build && cp -r src resources package.json package-lock.json .build/ && cd .build && npm ci --omit=dev && cd .. && (cd .build && zip -r ../function.zip .) && rm -rf .build"
+  }
+}
